@@ -29,7 +29,7 @@ jobs:
           mkdir -p "$HOME/.local/share/Terraria/tModLoader/ModSources/GalaxyMurasamaMod"
           cp -r build.txt description.txt GalaxyMurasamaMod.cs GalaxyMurasamaMod.csproj Items Localization "$HOME/.local/share/Terraria/tModLoader/ModSources/GalaxyMurasamaMod/"
           cd tml
-          dotnet tModLoader.dll -build "$HOME/.local/share/Terraria/tModLoader/ModSources/GalaxyMurasamaMod" -eac "$HOME/.local/share/Terraria/tModLoader/ModSources/GalaxyMurasamaMod/bin"
+          dotnet tModLoader.dll -build "$HOME/.local/share/Terraria/tModLoader/ModSources/GalaxyMurasamaMod"
 
       - name: Upload .tmod Artifact
         uses: actions/upload-artifact@v4
