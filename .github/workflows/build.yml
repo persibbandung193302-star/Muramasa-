@@ -26,14 +26,16 @@ jobs:
 
       - name: Build Mod (.tmod)
         run: |
-          mkdir -p ModSources/GalaxyMurasamaMod
-          cp -r * ModSources/GalaxyMurasamaMod/ 2>/dev/null || true
-          dotnet tml/tModLoader.dll -build ModSources/GalaxyMurasamaMod -eac ModSources/GalaxyMurasamaMod/bin || true
+          mkdir -p "$HOME/.local/share/Terraria/tModLoader/ModSources/GalaxyMurasamaMod"
+          cp -r build.txt description.txt GalaxyMurasamaMod.cs GalaxyMurasamaMod.csproj Items Localization "$HOME/.local/share/Terraria/tModLoader/ModSources/GalaxyMurasamaMod/"
+          cd tml
+          dotnet tModLoader.dll -build "$HOME/.local/share/Terraria/tModLoader/ModSources/GalaxyMurasamaMod" -eac "$HOME/.local/share/Terraria/tModLoader/ModSources/GalaxyMurasamaMod/bin"
 
       - name: Upload .tmod Artifact
         uses: actions/upload-artifact@v4
         with:
           name: GalaxyMurasamaMod-tmod
           path: |
+            /home/runner/.local/share/Terraria/tModLoader/Mods/*.tmod
             **/*.tmod
-          if-no-files-found: warn
+          if-no-files-found: error
