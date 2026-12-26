@@ -1,0 +1,10 @@
+Items: {
+    GalaxyMurasama: {
+        DisplayName: Galaxy Murasama
+        Tooltip:
+            '''
+            Pedang kosmik dengan kecepatan tebasan ekstrem
+            Memancarkan energi ungu dan pink ke segala arah
+            '''
+    }
+}
